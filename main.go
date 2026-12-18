@@ -24,7 +24,7 @@ import (
 )
 
 var (
-	version = "0.23.3"
+	version = "0.23.4"
 	config  *Config
 )
 

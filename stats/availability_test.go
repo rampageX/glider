@@ -13,7 +13,8 @@ func TestAvailabilityStorePersistsAndBuildsDailyTimeline(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	day := time.Date(2026, 9, 26, 0, 0, 0, 0, time.UTC)
+	// Availability files are partitioned by the store’s local calendar date.
+	day := time.Date(2026, 9, 26, 0, 0, 0, 0, time.Local)
 	samples := []AvailabilitySample{
 		{At: day.Add(2 * time.Minute), Group: "main", Node: "node-a", Addr: "a:443", Priority: 10, Success: true, LatencyMS: 50},
 		{At: day.Add(10 * time.Minute), Group: "main", Node: "node-a", Addr: "a:443", Priority: 10, Success: false},
@@ -70,7 +71,8 @@ func TestAvailabilityForDayExcludesOtherDates(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer store.Close()
-	day := time.Date(2026, 9, 26, 0, 0, 0, 0, time.UTC)
+	// Availability files are partitioned by the store’s local calendar date.
+	day := time.Date(2026, 9, 26, 0, 0, 0, 0, time.Local)
 	if err := store.Record(AvailabilitySample{At: day.Add(-time.Second), Group: "main", Node: "node", Addr: "n:443", Success: true}); err != nil {
 		t.Fatal(err)
 	}

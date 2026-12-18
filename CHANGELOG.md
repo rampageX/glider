@@ -2,6 +2,11 @@
 
 All notable changes in this fork are documented here.
 
+## [0.23.4] - 2026-12-19
+
+- Backport five upstream HTTP, SOCKS5, and DNS fixes.
+- Make two LHA history tests use the same local calendar as the store. No change to LHA behavior or configuration.
+
 ## [0.23.3] - 2026-11-22
 
 - Add `lha-history-enabled` (default `true`) in main/common config and CLI. Setting `false` disables LHA history file initialization, reads, writes and pruning, but leaves health checks and LHA routing unchanged.

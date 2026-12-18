@@ -6,6 +6,13 @@
 
 本仓库基于 [nadoo/glider](https://github.com/nadoo/glider) 与 [0xec/glider](https://github.com/0xec/glider) 维护，在保留 Glider 轻量设计的基础上，增加节点名称、LHA 运行状态与历史统计，以及原生订阅管理。
 
+## v0.23.4 更新亮点
+
+- 同步上游 5 项修复：HTTP 分块请求、上游地址解析和 CONNECT 失败清理，SOCKS5 认证协商，以及 DNS 地址记录长度校验。
+- 无需修改现有配置。
+
+[下载 v0.23.4](https://github.com/rampageX/glider/releases/tag/v0.23.4) · [N1 / Linux ARM64 安装包](https://github.com/rampageX/glider/releases/download/v0.23.4/glider_0.23.4_linux_arm64.tar.gz) · [版本说明](docs/releases/v0.23.4.md)
+
 ## v0.23.3 更新亮点
 
 - **LHA 历史可一键关闭：** 在主配置或公共 `include` 中设置 `lha-history-enabled=false`，不再创建、读取、追加或清理历史文件；旧文件原样保留。
